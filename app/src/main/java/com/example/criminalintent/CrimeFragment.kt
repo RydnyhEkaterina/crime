@@ -1,28 +1,27 @@
 package com.example.criminalintent
 
-import android.content.Context
-import android.graphics.Color
-import android.support.v7.app.AppCompatActivity
 import android.os.Bundle
+import android.support.design.widget.FloatingActionButton
+import android.support.design.widget.Snackbar
 import android.support.v4.app.Fragment
 import android.text.Editable
 import android.text.TextWatcher
+import android.text.format.DateFormat
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Button
 import android.widget.CheckBox
 import android.widget.EditText
-import android.widget.Toast
-import android.support.design.widget.Snackbar
-import android.widget.Toast.makeText
+import android.widget.TextView
+import java.util.*
 
 class CrimeFragment : Fragment() {
 
     private lateinit var crime: Crime
     private lateinit var titleField: EditText
-    private lateinit var dateButton: Button
+    private lateinit var dateTextView: TextView
     private lateinit var solvedCheckBox: CheckBox
+    private lateinit var saveFab: FloatingActionButton
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -37,13 +36,12 @@ class CrimeFragment : Fragment() {
         val view = inflater.inflate(R.layout.activity_crime_fragment, container, false)
 
         titleField = view.findViewById(R.id.crime_title)
-        dateButton = view.findViewById(R.id.crime_date)
+        dateTextView = view.findViewById(R.id.crime_date)
         solvedCheckBox = view.findViewById(R.id.crime_solved)
+        saveFab = view.findViewById(R.id.save_fab)
 
-        dateButton.apply {
-            text = crime.date.toString()
-            isEnabled = false
-        }
+        // Локализованный формат даты
+        updateDateText()
 
         return view
     }
@@ -62,6 +60,31 @@ class CrimeFragment : Fragment() {
 
         solvedCheckBox.setOnCheckedChangeListener { _, isChecked ->
             crime.isSolved = isChecked
+            showSnackbar(
+                if (isChecked) getString(R.string.crime_solved_message)
+                else getString(R.string.crime_unsolved_message)
+            )
+        }
+
+        saveFab.setOnClickListener {
+            showSnackbar(getString(R.string.crime_saved_message))
+        }
+    }
+
+    private fun updateDateText() {
+        val formattedDate = formatDateAlternative(crime.date)
+        dateTextView.text = formattedDate
+    }
+
+    private fun formatDateAlternative(date: Date): String {
+        return DateFormat.format("EEEE, MMMM d, yyyy HH:mm", date).toString()
+    }
+
+    private fun showSnackbar(message: String) {
+        view?.let {
+            Snackbar.make(it, message, Snackbar.LENGTH_SHORT)
+                .setAction(getString(R.string.ok)) { }
+                .show()
         }
     }
 }

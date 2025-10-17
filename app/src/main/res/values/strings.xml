@@ -4,4 +4,9 @@
  <string name="crime_title_label">Title</string>
  <string name="crime_details_label">Details</string>
  <string name="crime_solved_label">Solved</string>
+ <string name="crime_solved_message">Crime marked as solved</string>
+ <string name="crime_unsolved_message">Crime marked as unsolved</string>
+ <string name="crime_saved_message">Crime saved successfully</string>
+ <string name="save_crime">Save Crime</string>
+ <string name="ok">OK</string>
 </resources>
